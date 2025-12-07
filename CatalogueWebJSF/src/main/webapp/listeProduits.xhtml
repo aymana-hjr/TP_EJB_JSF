@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Liste des Produits</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        h1 {
+            color: #333;
+            margin: 0;
+        }
+        .btn-add {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        .btn-add:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+        .products-table {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        thead {
+            background-color: #667eea;
+            color: white;
+        }
+        th {
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        .btn-delete {
+            background-color: #f44336;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-delete:hover {
+            background-color: #da190b;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            color: #999;
+        }
+        .empty-state i {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="container">
+        <div class="header">
+            <h1>📦 Liste des Produits</h1>
+            <h:link outcome="ajouterProduit" styleClass="btn-add" value="➕ Ajouter un produit"/>
+        </div>
+
+        <div class="products-table">
+            <h:dataTable value="#{produitBean.produits}" var="p" rendered="#{not empty produitBean.produits}">
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{p.idProduit}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Nom du Produit</f:facet>
+                    #{p.nomProduit}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Prix (MAD)</f:facet>
+                    <h:outputText value="#{p.prix}">
+                        <f:convertNumber type="currency" currencySymbol="MAD " minFractionDigits="2"/>
+                    </h:outputText>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Actions</f:facet>
+                    <h:form>
+                        <h:commandButton value="🗑️ Supprimer"
+                                         action="#{produitBean.supprimer(p.idProduit)}"
+                                         styleClass="btn-delete"
+                                         onclick="return confirm('Voulez-vous vraiment supprimer ce produit ?');"/>
+                    </h:form>
+                </h:column>
+            </h:dataTable>
+
+            <div class="empty-state" rendered="#{empty produitBean.produits}">
+                <div style="font-size: 4em; margin-bottom: 20px;">📭</div>
+                <h2>Aucun produit disponible</h2>
+                <p>Commencez par ajouter votre premier produit !</p>
+            </div>
+        </div>
+    </div>
+</h:body>
+</html>
